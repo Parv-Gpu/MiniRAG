@@ -1,0 +1,132 @@
+{
+  "collection": "mini_rag_eval",
+  "k": 3,
+  "num_questions": 8,
+  "avg_precision_at_k": 0.375,
+  "avg_recall_at_k": 1.0,
+  "answer_citation_success_rate": 1.0,
+  "index_stats": {
+    "status": "indexed",
+    "source": "sample_corpus.md",
+    "doc_id": "762ef4f8-a63b-49a0-b37c-71c4c3a3a72b",
+    "chunks_created": 4,
+    "total_tokens": 3721,
+    "chunk_size_tokens": 1000,
+    "chunk_overlap_tokens": 120,
+    "collection": "mini_rag_eval",
+    "cleared_existing": true,
+    "timing_ms": {
+      "chunk_ms": 131.36,
+      "embed_ms": 1437.39,
+      "qdrant_ms": 3533.98,
+      "total_ms": 5102.74
+    },
+    "estimated_cost_usd": 0.000558
+  },
+  "results": [
+    {
+      "id": "q1",
+      "question": "What is the monthly uptime SLA and initial SEV-1 response time for Enterprise customers?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "2/2",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 5539.95,
+      "answer": "Enterprise customers receive a contractual 99.95% monthly uptime SLA, and a SEV-1 incident requires an initial engineering response within 10 minutes[1]."
+    },
+    {
+      "id": "q2",
+      "question": "What is the maximum uncompressed single-batch ingestion payload size and which HTTP status code is returned if exceeded?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "2/2",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 6590.31,
+      "answer": "The platform caps each ingestion batch to 4 MB uncompressed, and any request larger than that is rejected with an HTTP `413 Payload Too Large` response.[1]"
+    },
+    {
+      "id": "q3",
+      "question": "How long are Distributed Traces retained on the Pro plan vs the Enterprise plan?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "2/2",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 29142.38,
+      "answer": "Distributed Traces are retained for 30 days on the Enterprise plan and 14 days on the Pro plan[1]."
+    },
+    {
+      "id": "q4",
+      "question": "What signing algorithm is used for short-lived JWTs and how many queries per minute are allowed on /v2/query for Pro tenants?",
+      "precision_at_k": 0.6667,
+      "recall_at_k": 1.0,
+      "facts_matched": "2/2",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 28956.08,
+      "answer": "The short-lived JWTs are signed with **EdDSA (Ed25519)** [1] and a Pro-tier tenant may issue **120 queries per minute** to the `/v2/query` endpoint [1]."
+    },
+    {
+      "id": "q5",
+      "question": "Under what conditions does Argo Rollouts trigger an automatic rollback in production?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "4/4",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 27548.84,
+      "answer": "Argo Rollouts will automatically roll back a production rollout as soon as either of the following occurs:\n\n* The rate of HTTP 5xx responses rises above 0.5% during any 3-minute window.  \n* The service experiences two pod OOMKill events within a 5-minute period.  \n\nThese conditions trigger an immediate rollback via Argo Rollouts[1]."
+    },
+    {
+      "id": "q6",
+      "question": "When are blameless postmortems due after a SEV-1 or SEV-2 incident, and what thresholds trigger a FinOps Slack alert?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "3/3",
+      "used_citation_ids": [
+        2
+      ],
+      "passed": true,
+      "total_ms": 29641.4,
+      "answer": "Blameless postmortems must be published within 48 hours of resolution of any SEV-1 or SEV-2 incident[2].  \n\nA FinOps Slack alert is triggered when any single microservice\u2019s daily AWS cost either rises by more than 20% week-over-week **or** exceeds $2,500 in a 24-hour period[2]."
+    },
+    {
+      "id": "q7",
+      "question": "What are the per-region timeout and partial-result HTTP header for cross-region federated queries?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "2/2",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 29741.9,
+      "answer": "The federated query coordinator enforces a **12-second per-region timeout** for each region, and if a region does not respond in time it returns partial results together with the **`X-CloudPulse-Partial-Regions`** response header that lists the timed-out region identifiers. [1]"
+    },
+    {
+      "id": "q8",
+      "question": "In Runbook RB-104 for ClickHouse shard lag, what is the emergency NVMe disk threshold and dead-letter topic name?",
+      "precision_at_k": 0.3333,
+      "recall_at_k": 1.0,
+      "facts_matched": "2/2",
+      "used_citation_ids": [
+        1
+      ],
+      "passed": true,
+      "total_ms": 28311.66,
+      "answer": "The runbook says to trigger emergency TTL compaction when NVMe disk utilization on the affected ClickHouse pods exceeds **88%**[1], and to isolate the offending tenant by moving its data to the dead-letter topic named **`dlq.telemetry.v2`**[1]."
+    }
+  ]
+}
